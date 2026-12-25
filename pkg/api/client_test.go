@@ -48,6 +48,9 @@ func (streamResponse) IsStream() {}
 // }
 
 func TestLogin(t *testing.T) {
+	if os.Getenv("SYNOLOGY_HOST") == "" {
+		t.Skip("live DSM test requires SYNOLOGY_HOST")
+	}
 	c, err := New(Options{
 		Host:       os.Getenv("SYNOLOGY_HOST"),
 		VerifyCert: false,

@@ -29,7 +29,11 @@ func TestTaskRequest_EncodeValues_EnableFalse(t *testing.T) {
 
 	encoded := v.Encode()
 	if !strings.Contains(encoded, "enable=false") {
-		t.Errorf("TaskRequest.EncodeValues() encoded = %q, want it to contain %q", encoded, "enable=false")
+		t.Errorf(
+			"TaskRequest.EncodeValues() encoded = %q, want it to contain %q",
+			encoded,
+			"enable=false",
+		)
 	}
 }
 
@@ -49,6 +53,10 @@ func TestTaskRequest_EncodeValues_EnableTrue(t *testing.T) {
 
 	encoded := v.Encode()
 	if !strings.Contains(encoded, "enable=true") {
-		t.Errorf("TaskRequest.EncodeValues() encoded = %q, want it to contain %q", encoded, "enable=true")
+		t.Errorf(
+			"TaskRequest.EncodeValues() encoded = %q, want it to contain %q",
+			encoded,
+			"enable=true",
+		)
 	}
 }

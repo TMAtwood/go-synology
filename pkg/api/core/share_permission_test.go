@@ -86,7 +86,12 @@ func TestSharePermissionSet_EncodesFlatCompoundEnvelope(t *testing.T) {
 		})
 	require.NoError(t, err)
 
-	require.Equal(t, http.MethodPost, seenMethod, "the compound envelope must be POSTed, per PLAT-705")
+	require.Equal(
+		t,
+		http.MethodPost,
+		seenMethod,
+		"the compound envelope must be POSTed, per PLAT-705",
+	)
 
 	get := func(k string) string {
 		v := seenForm[k]
@@ -121,7 +126,8 @@ func TestSharePermissionSet_EncodesFlatCompoundEnvelope(t *testing.T) {
 	perms, ok := sub["permissions"].([]any)
 	require.True(t, ok)
 	require.Len(t, perms, 1)
-	row := perms[0].(map[string]any)
+	row, ok := perms[0].(map[string]any)
+	require.True(t, ok)
 	require.Equal(t, "someuser", row["name"])
 	require.Equal(t, false, row["is_readonly"])
 	require.Equal(t, true, row["is_writable"])
@@ -157,7 +163,11 @@ func TestSharePermissionSet_PartialFailureErrors(t *testing.T) {
 			{Name: "someuser", IsReadonly: false, IsWritable: true, IsDeny: false, IsCustom: false},
 		})
 
-	require.Error(t, err, "envelope success:true with a failed sub-request must not read as success")
+	require.Error(
+		t,
+		err,
+		"envelope success:true with a failed sub-request must not read as success",
+	)
 
 	var cfe api.CompoundFailedError
 	require.ErrorAs(t, err, &cfe)
@@ -210,7 +220,11 @@ func TestSharePermissionList_DirectCall(t *testing.T) {
 		})
 	})
 
-	resp, err := client.SharePermissionList(context.Background(), "myshare", ShareUserGroupTypeLocalUser)
+	resp, err := client.SharePermissionList(
+		context.Background(),
+		"myshare",
+		ShareUserGroupTypeLocalUser,
+	)
 	require.NoError(t, err)
 
 	require.Equal(t, http.MethodGet, seenMethod, "list is a direct GET, not a compound POST")

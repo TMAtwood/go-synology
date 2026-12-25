@@ -65,7 +65,12 @@ func TestCompoundElementMarshalJSON_NilParams(t *testing.T) {
 // cannot flatten onto the element (a scalar/slice), rather than silently
 // dropping it.
 func TestCompoundElementMarshalJSON_NonObjectParams(t *testing.T) {
-	elem := CompoundElement{API: "SYNO.Core.System", Method: "info", Version: 1, Params: []int{1, 2}}
+	elem := CompoundElement{
+		API:     "SYNO.Core.System",
+		Method:  "info",
+		Version: 1,
+		Params:  []int{1, 2},
+	}
 	_, err := json.Marshal(elem)
 	require.Error(t, err)
 }

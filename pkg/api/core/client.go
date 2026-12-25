@@ -763,7 +763,12 @@ func (c *Client) FirewallSet(ctx context.Context, req FirewallSetRequest) error 
 
 // FirewallConfGet returns enable_port_check.
 func (c *Client) FirewallConfGet(ctx context.Context) (*FirewallConfGetResponse, error) {
-	return api.Get[FirewallConfGetResponse, api.Request](c.client, ctx, nil, methods.FirewallConfGet)
+	return api.Get[FirewallConfGetResponse, api.Request](
+		c.client,
+		ctx,
+		nil,
+		methods.FirewallConfGet,
+	)
 }
 
 // FirewallConfSet updates enable_port_check.

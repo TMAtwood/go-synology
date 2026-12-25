@@ -128,10 +128,12 @@ func TestApiError_UnmarshalJSON(t *testing.T) {
 			// required by the server" (see handle() in client.go), on an
 			// account with no second factor. A single object is now read as a
 			// one-element list.
-			name:              "errors as a single object, which DSM really sends",
-			jsonData:          `{"code": 101, "errors": {"code": 407, "field1": "error1"}}`,
-			expectedCode:      101,
-			expectedErrors:    []ErrorFields{{Code: 407, Fields: map[string]any{"field1": "error1"}}},
+			name:         "errors as a single object, which DSM really sends",
+			jsonData:     `{"code": 101, "errors": {"code": 407, "field1": "error1"}}`,
+			expectedCode: 101,
+			expectedErrors: []ErrorFields{
+				{Code: 407, Fields: map[string]any{"field1": "error1"}},
+			},
 			shouldHaveSummary: true,
 		},
 	}

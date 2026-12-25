@@ -24,6 +24,9 @@ func skipIfVirtualDSM(t *testing.T, reason string) {
 }
 
 func newClient(t *testing.T) Api {
+	if os.Getenv("SYNOLOGY_HOST") == "" {
+		t.Skip("live DSM test requires SYNOLOGY_HOST")
+	}
 	c, err := api.New(api.Options{
 		Host:      os.Getenv("SYNOLOGY_HOST"),
 		AllowHTTP: true,

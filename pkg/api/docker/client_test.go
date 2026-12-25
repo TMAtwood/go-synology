@@ -12,6 +12,9 @@ import (
 )
 
 func newClient(suite *suite.Suite) docker.Api {
+	if os.Getenv("SYNOLOGY_HOST") == "" {
+		suite.T().Skip("live DSM test requires SYNOLOGY_HOST")
+	}
 	c, err := api.New(api.Options{
 		Host:       os.Getenv("SYNOLOGY_HOST"),
 		VerifyCert: false,
